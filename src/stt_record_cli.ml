@@ -10,6 +10,7 @@ let handle_transcription (cmd_args : C.t) audio_path =
   let trans_config = {
     T.default_t with
     lang = cmd_args.C.lang;
+    debug = cmd_args.C.debug;
   } in
   let trans_result = T.transcribe trans_config audio_path cmd_args.C.transcript_path in
   match trans_result with
@@ -26,7 +27,7 @@ let handle_rec_error (msg : string) =
 let handle_input_mode (args : C.t) =
   match args.C.input_path with
   | Some input_file ->
-    prerr_endline ("Transcribing input file: " ^ input_file);
+    if args.C.debug then prerr_endline ("Transcribing input file: " ^ input_file);
     handle_transcription args input_file
   | None ->
     (* Normal mode: record from microphone, then transcribe *)
@@ -34,11 +35,12 @@ let handle_input_mode (args : C.t) =
       R.output_path = args.C.output_path;
       R.duration = args.C.duration;
       R.device = args.C.device;
+      R.debug = args.C.debug;
     } in
     let rec_result = R.record rec_args args.C.output_path in
     match rec_result with
     | Ok () ->
-      prerr_endline ("Recording saved to: " ^ args.C.output_path);
+      if args.C.debug then prerr_endline ("Recording saved to: " ^ args.C.output_path);
       handle_transcription args args.C.output_path
     | Error (`User_error msg) ->
       handle_rec_error msg

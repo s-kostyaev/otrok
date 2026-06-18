@@ -5,6 +5,7 @@ type t = {
   output_path : string;
   duration : float;
   device : string;
+  debug : bool;
 }
 
 let list_devices : unit -> string list =
@@ -44,19 +45,20 @@ let record : t -> string -> (unit, [> `User_error of string ]) result =
         ["-t"; Printf.sprintf "%.1f" args.duration]
       else
         [] in
-    let cmd =
+    let ffmpeg_cmd =
       [ "ffmpeg"
-	; "-y"
-	; "-f"
-	; "avfoundation"
-	; "-framerate"
-	; "1"
-	; "-i"
-	; args.device
+        ; "-y"
+        ; "-f"
+        ; "avfoundation"
+        ; "-framerate"
+        ; "1"
+        ; "-i"
+        ; args.device
       ]
       @ duration_flag
       @ [ output_path ] in
-    let cmd_str = String.concat " " cmd in
+    let quiet_redirect = if args.debug then "" else " 2>/dev/null" in
+    let cmd_str = String.concat " " ffmpeg_cmd ^ quiet_redirect in
     let exit_code = Sys.command cmd_str in
     match exit_code with
     | 0 -> Ok ()

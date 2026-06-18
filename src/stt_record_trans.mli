@@ -4,6 +4,7 @@
 type t = {
   model : string;
   lang : string option;
+  debug : bool;
 }
 
   val default_t : t

@@ -21,18 +21,18 @@ let () =
   print_endline "  [OK] Record module valid";
 
   (* 4. Test Record.t type construction (Sanity check on fields) *)
-  let rec_t : R.t = { output_path = "test.wav"; duration = 5.0; device = "default" } in
+  let rec_t : R.t = { output_path = "test.wav"; duration = 5.0; device = "default"; debug = false } in
   match rec_t with
-  | { output_path = "test.wav"; duration = 5.0; device = "default" } ->
+  | { output_path = "test.wav"; duration = 5.0; device = "default"; debug = false } ->
     print_endline "  [OK] Record.t construction valid"
   | _ ->
     print_endline "  [FAIL] Record.t field mismatch";
     exit 1;
 
     (* 5. Test Trans.t type construction *)
-    let trans_t : T.t = { model = "base"; lang = None } in
+    let trans_t : T.t = { model = "base"; lang = None; debug = false } in
     match trans_t with
-    | { model = "base"; lang = None } ->
+    | { model = "base"; lang = None; debug = false } ->
       print_endline "  [OK] Trans.t construction valid"
     | _ ->
       print_endline "  [FAIL] Trans.t field mismatch";

@@ -7,6 +7,7 @@ type t = {
   lang : string option;
   input_path : string option;
   transcript_path : string;
+  debug : bool;
 }
 
   val default_t : t
