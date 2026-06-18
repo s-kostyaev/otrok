@@ -1,0 +1,20 @@
+ocaml-version: [>= "5.4.0"]
+name: stt-record-ocaml
+description: "Speech-to-text recording and transcription tool - OCaml rewrite"
+license: MIT
+maintainer: ["user"]
+authors: ["user"]
+
+depends: [
+  "dune"          {>= "3.0"}
+  "core"          {>= "0.17.0"}
+  "cmdliner"      {with_test}
+]
+
+build: [
+  [dune "build" "--profile" "dev" "-p" name]
+  [make "install"]
+]
+
+synopsis: "Minimal speech-to-text recording and transcription tool"
+keywords: ["audio" "recording" "transcription" "whisper" "ffmpeg"]

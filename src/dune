@@ -1,0 +1,15 @@
+(library
+ (name stt_record_lib)
+ (modules stt_record_cmd stt_record_rec stt_record_trans)
+ (libraries core cmdliner unix))
+
+(executable
+ (name stt_record)
+ (public_name otrok)
+ (modules stt_record stt_record_cli)
+ (libraries core cmdliner unix stt_record_lib))
+
+(executable
+ (name test_transcribe)
+ (modules test_transcribe)
+ (libraries core cmdliner unix stt_record_lib))

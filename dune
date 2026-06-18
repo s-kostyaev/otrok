@@ -1,0 +1,4 @@
+(rule
+ (targets otrok)
+ (action
+  (copy src/stt_record.exe %{targets})))
