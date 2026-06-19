@@ -9,19 +9,29 @@ module Config = Stt_record_lib.Stt_record_config
 
 let handle_transcription (cmd_args : C.t) audio_path =
   let config = Config.load ~path:cmd_args.config_path () in
-  let trans_config = {
-    T.model = Config.get_model config;
-    T.lang = cmd_args.lang;
-    T.debug = cmd_args.debug;
-  } in
-  let trans_result = T.transcribe trans_config audio_path cmd_args.transcript_path in
-  match trans_result with
-  | Ok text ->
-    print_endline "Transcription saved to:";
-    print_endline cmd_args.transcript_path;
-    print_endline text
-  | Error `User_error ->
-    prerr_endline "Transcription failed!"
+  let model = Config.get_model config in
+  if model = "" then (
+    prerr_endline "Error: model path not configured.";
+    prerr_endline ("Create " ^ cmd_args.config_path ^ " with a line like:");
+    prerr_endline "  model=/path/to/whisper-base";
+    exit 1)
+  else if not (Sys.file_exists model) then (
+    prerr_endline ("Error: model file not found: " ^ model);
+    exit 1)
+  else
+    let trans_config = {
+      T.model = model;
+      T.lang = cmd_args.lang;
+      T.debug = cmd_args.debug;
+    } in
+    let trans_result = T.transcribe trans_config audio_path cmd_args.transcript_path in
+    match trans_result with
+    | Ok text ->
+      print_endline "Transcription saved to:";
+      print_endline cmd_args.transcript_path;
+      print_endline text
+    | Error `User_error ->
+      prerr_endline "Transcription failed!"
 
 let handle_rec_error (msg : string) =
   prerr_endline ("Recording failed: " ^ msg)

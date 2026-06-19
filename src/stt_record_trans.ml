@@ -18,13 +18,14 @@ let transcribe : t -> string -> string -> (string, [> `User_error ]) result =
     (* whisper-cli prints transcript to stdout with timestamps like [00:00.000 --> 00:03.000] text *)
     (* In debug mode, show stderr; in quiet mode, redirect stderr to /dev/null *)
     let redirect = if args.debug then "2>&1" else "2>/dev/null" in
-    let cmd = Printf.sprintf "whisper-cli -m %s -f %s -l %s -ng %s | grep -E '^\\[' | sed 's/^[[:space:]]*//' > %s"
+    let cmd = Printf.sprintf "set -o pipefail; whisper-cli -m %s -f %s -l %s -ng %s | grep -E '^\\[' | sed 's/^[[:space:]]*//' > %s"
       (Printf.sprintf "%S" args.model)
       (Printf.sprintf "%S" audio_path)
       lang
       redirect
       (Printf.sprintf "%S" tmp_file) in
     let exit_code = Sys.command cmd in
+    if args.debug then prerr_endline ("whisper command exit code: " ^ string_of_int exit_code);
     match exit_code with
     | 0 -> begin
       let ic = open_in tmp_file in
