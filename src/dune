@@ -8,8 +8,3 @@
  (public_name otrok)
  (modules stt_record stt_record_cli)
  (libraries core cmdliner unix stt_record_lib))
-
-(executable
- (name test_transcribe)
- (modules test_transcribe)
- (libraries core cmdliner unix stt_record_lib))

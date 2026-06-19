@@ -1,4 +1,5 @@
 open Core
+
 open Stt_record_lib
 
 module C = Stt_record_cmd
@@ -9,18 +10,18 @@ let () =
   print_endline "Running stt_record tests...";
 
   (* 1. Test Command module availability *)
-  ignore C.cmd;
+  let _ = C.cmd in
   print_endline "  [OK] Command module valid";
 
   (* 2. Test Transcription module default_t *)
-  ignore T.default_t;
+  let _default = T.default_t in
   print_endline "  [OK] Transcription default_t valid";
 
   (* 3. Test Record module list_devices *)
-  ignore R.list_devices;
+  let _devices = R.list_devices () in
   print_endline "  [OK] Record module valid";
 
-  (* 4. Test Record.t type construction (Sanity check on fields) *)
+  (* 4. Test Record.t type construction *)
   let rec_t : R.t = { output_path = "test.wav"; duration = 5.0; device = "default"; debug = false } in
   match rec_t with
   | { output_path = "test.wav"; duration = 5.0; device = "default"; debug = false } ->

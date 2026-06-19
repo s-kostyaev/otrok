@@ -1,5 +1,4 @@
-(test
- (name stt_record_test)
+(tests
+ (names stt_record_test stt_transcribe_test)
  (libraries core cmdliner stt_record_lib)
- (modules stt_record_test)
  (flags (:standard -w -21)))
