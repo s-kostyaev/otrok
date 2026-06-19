@@ -28,6 +28,7 @@ type t = {
   input_path : string option;
   transcript_path : string;
   debug : bool;
+  config_path : string;
 }
 
 let default_t = {
@@ -38,6 +39,7 @@ let default_t = {
   input_path = None;
   transcript_path = default_transcript_name ();
   debug = false;
+  config_path = Stt_record_config.default_path ();
 }
 
 let info_output_path () =
@@ -61,6 +63,9 @@ let info_transcript_path () =
 let info_debug () =
   Arg.info ~doc:"Print debug messages." ~docv:"DEBUG" ["debug"]
 
+let info_config_path () =
+  Arg.info ~doc:"Path to config file." ~docv:"CONFIG" ["config"]
+
 let output_path_arg : string Arg.t =
   Arg.opt Arg.string default_t.output_path (info_output_path ())
 
@@ -82,16 +87,20 @@ let transcript_path_arg : string Arg.t =
 let debug_arg : bool Arg.t =
   Arg.flag (info_debug ())
 
+let config_path_arg : string Arg.t =
+  Arg.opt Arg.string default_t.config_path (info_config_path ())
+
 let term : t Term.t =
-  Term.(const (fun output_path duration device lang input_path transcript_path debug ->
-    { output_path; duration; device; lang; input_path; transcript_path; debug })
+  Term.(const (fun output_path duration device lang input_path transcript_path debug config_path ->
+    { output_path; duration; device; lang; input_path; transcript_path; debug; config_path })
     $ Arg.value output_path_arg
     $ Arg.value duration_arg
     $ Arg.value device_arg
     $ Arg.value lang_arg
     $ Arg.value input_path_arg
     $ Arg.value transcript_path_arg
-    $ Arg.value debug_arg)
+    $ Arg.value debug_arg
+    $ Arg.value config_path_arg)
 
 let info : Cmd.info =
   Cmd.info ~doc:"STT recording tool" "stt-record-ocaml"

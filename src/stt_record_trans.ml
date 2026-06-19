@@ -7,10 +7,6 @@ type t = {
   debug : bool;
 }
 
-let default_model_path = "/Users/sergeykostyaev/projects/career/models/ggml-large-v3-turbo.bin"
-
-let default_t = { model = default_model_path; lang = None; debug = false }
-
 let transcribe : t -> string -> string -> (string, [> `User_error ]) result =
   fun args audio_path transcript_path ->
     (* Capture stdout via a temp file, like reference script's grep/tee approach *)

@@ -1,0 +1,4 @@
+# otrok configuration file
+# Copy this file to ~/.config/otrok/config
+
+model = /path/to/your/whisper/model.bin

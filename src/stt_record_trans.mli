@@ -7,5 +7,4 @@ type t = {
   debug : bool;
 }
 
-  val default_t : t
   val transcribe : t -> string -> string -> (string, [> `User_error ]) result

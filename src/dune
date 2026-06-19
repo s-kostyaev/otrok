@@ -1,6 +1,6 @@
 (library
  (name stt_record_lib)
- (modules stt_record_cmd stt_record_rec stt_record_trans)
+ (modules stt_record_cmd stt_record_config stt_record_rec stt_record_trans)
  (libraries core cmdliner unix))
 
 (executable
